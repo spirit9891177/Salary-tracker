@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Salary Tracker Pro (Web)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💼</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">💼</div>
+      <div>
+        <h1>Salary Tracker Pro</h1>
+        <p class="muted">Smart, simple salary & OT tracking</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="colorTheme" title="Theme preset">
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+        <option value="purple">Purple</option>
+        <option value="orange">Orange</option>
+      </select>
+
+      <button id="addProfileBtn" class="btn primary">+ New Profile</button>
+      <button id="backupBtn" class="btn">Backup</button>
+      <button id="restoreBtn" class="btn">Restore</button>
+      <button id="summaryBtn" class="btn">Monthly Summary</button>
+      <button id="themeToggle" class="btn icon">🌓</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <h2>Profiles</h2>
+      <div id="profileList" class="profile-list"></div>
+    </aside>
+
+    <section class="content">
+      <div id="noProfile" class="card info">Create a profile to start tracking salary & work entries.</div>
+
+      <div id="entrySection" class="card hidden">
+        <div class="entry-header">
+          <h2 id="profileTitle">Profile</h2>
+          <div class="entry-actions">
+            <button id="addEntryBtn" class="btn primary">+ Add Entry</button>
+            <button id="exportCsvBtn" class="btn">Export CSV</button>
+          </div>
+        </div>
+
+        <table class="entries-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Hours</th>
+              <th>OT Hours</th>
+              <th>Amount</th>
+              <th>Note</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="entriesTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="profileModalTitle">Add Profile</h3>
+
+      <label>Name <input id="profileName" type="text" /></label>
+      <label>Job Title <input id="profileJob" type="text" /></label>
+      <label>Monthly Salary (₹) <input id="profileSalary" type="number" /></label>
+      <label>Work days / month <input id="profileDays" type="number" value="26" /></label>
+      <label>Hours / day <input id="profileHoursPerDay" type="number" value="8" /></label>
+      <label>OT Rate (₹ per hour) <input id="profileOTRate" type="number" value="0" /></label>
+
+      <label><input id="pfEnable" type="checkbox" /> PF / ESI applicable</label>
+      <div id="pfFields" class="hidden">
+        <label>PF % <input id="pfPercent" type="number" value="12" /></label>
+        <label>ESI % <input id="esiPercent" type="number" value="1.75" step="0.01" /></label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="saveProfileBtn" class="btn primary">Save</button>
+        <button id="cancelProfileBtn" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entry Modal -->
+  <div id="entryModal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="entryModalTitle">Add Entry</h3>
+
+      <label>Date <input id="entryDate" type="date" /></label>
+      <label>Work hours <input id="entryHours" type="number" step="0.1" /></label>
+      <label>OT hours <input id="entryOTHours" type="number" step="0.1" value="0" /></label>
+      <label>Note <input id="entryNote" type="text" /></label>
+
+      <div class="modal-actions">
+        <button id="saveEntryBtn" class="btn primary">Save Entry</button>
+        <button id="cancelEntryBtn" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Modal -->
+  <div id="summaryModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Monthly Summary</h3>
+      <div id="summaryContent"></div>
+      <div class="modal-actions">
+        <button id="closeSummaryBtn" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
